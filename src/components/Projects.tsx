@@ -1,4 +1,6 @@
 import { ExternalLink, Database, Cloud } from "lucide-react";
+import { motion } from "framer-motion";
+
 export function Projects() {
   const projects = [
     {
@@ -99,56 +101,59 @@ export function Projects() {
   ];
 
   return (
-    <section id="projects" className="py-24 bg-slate-50">
+    <section id="projects" className="py-20 bg-slate-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-4xl font-bold text-center mb-16 text-slate-900">
+        <h2 className="text-4xl font-bold text-center mb-12 text-slate-900">
           Featured Projects
         </h2>
 
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {projects.map((project, index) => {
             const Icon = project.icon;
             return (
-              <div
+              <motion.div
                 key={index}
-                className="bg-white p-8 rounded-lg border border-slate-200 hover:shadow-lg transition-all hover:-translate-y-1"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4 + index * 0.2 }}
+                className="bg-white p-6 rounded-lg border border-slate-200 shadow-sm hover:shadow-lg hover:-translate-y-2 transform transition-all duration-300"
               >
-                <div className="flex items-start justify-between mb-4">
-                  <Icon className="text-blue-600" size={32} />
+                <div className="flex items-center justify-between mb-4">
+                  <Icon className="text-blue-600" size={28} />
                   {project?.link && (
                     <a
                       href={project.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="cursor-pointer"
+                      className="cursor-pointer text-slate-400 hover:text-blue-600 transition-colors"
                     >
-                      <ExternalLink className="text-slate-400" size={20} />
+                      <ExternalLink size={20} />
                     </a>
                   )}
                 </div>
 
-                <h3 className="text-2xl font-bold mb-4 text-slate-900">
+                <h3 className="text-2xl font-semibold text-slate-900 mb-3 hover:text-blue-600 transition-colors">
                   {project.title}
                 </h3>
 
-                <ul className="list-disc list-inside min-h-fit">
+                <ul className="list-disc list-inside text-sm text-slate-700 mb-4 space-y-1">
                   {project?.description?.map((point, index) => (
-                    <li key={index} className="mb-1 ml-2">
-                      {point}
-                    </li>
+                    <li key={index}>{point}</li>
                   ))}
                 </ul>
-                <div className="flex flex-wrap gap-2 mt-1">
+
+                <div className="flex flex-wrap gap-2">
                   {project.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="px-3 py-1 bg-slate-100 text-slate-700 rounded-full text-sm"
+                      className="px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-sm font-medium hover:bg-blue-100 transition-colors"
                     >
                       {tech}
                     </span>
                   ))}
                 </div>
-              </div>
+              </motion.div>
             );
           })}
         </div>

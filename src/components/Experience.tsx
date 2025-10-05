@@ -1,4 +1,5 @@
 import { Briefcase, Calendar } from "lucide-react";
+import { motion } from "framer-motion";
 
 export function Experience() {
   const experiences = [
@@ -35,47 +36,57 @@ export function Experience() {
   ];
 
   return (
-    <section id="experience" className="py-24 bg-white">
+    <section id="experience" className="py-16 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-4xl font-bold text-center mb-16 text-slate-900">
+        <h2 className="text-4xl font-bold text-center mb-12 text-slate-900">
           Work Experience
         </h2>
 
-        <div className="space-y-12">
-          {experiences.map((exp, index) => (
-            <div
-              key={index}
-              className="bg-slate-50 p-8 rounded-lg border border-slate-200 hover:shadow-lg transition-shadow"
-            >
-              <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-6">
-                <div>
-                  <h3 className="text-2xl font-bold text-slate-900 mb-2">
-                    {exp.role}
-                  </h3>
-                  <div className="flex items-center gap-2 text-blue-600 font-semibold mb-2">
-                    <Briefcase size={20} />
-                    <span>{exp.company}</span>
-                  </div>
-                  <p className="text-slate-600">{exp.location}</p>
-                </div>
-                <div className="flex items-center gap-2 text-slate-600 mt-4 md:mt-0">
-                  <Calendar size={20} />
-                  <span className="font-medium">{exp.period}</span>
-                </div>
-              </div>
+        <div className="relative">
+          <div className="absolute left-4 md:left-1/2 transform md:-translate-x-1/2 h-full border-l-2 border-blue-400"></div>
 
-              <ul className="space-y-3">
-                {exp.achievements.map((achievement, i) => (
-                  <li key={i} className="flex gap-3 text-slate-700">
-                    <span className="text-blue-600 mt-1.5 flex-shrink-0">
-                      •
-                    </span>
-                    <span>{achievement}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          <div className="space-y-8">
+            {experiences.map((exp, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6 + index * 0.2 }}
+                className={`relative md:max-w-xl ${
+                  index % 2 === 0 ? "md:ml-auto" : "md:mr-auto"
+                }`}
+              >
+                <div className="absolute -left-1.5 md:left-auto md:right-0 top-4 w-3 h-3 bg-blue-500 rounded-full shadow-lg"></div>
+
+                <div className="bg-white p-6 rounded-lg shadow-md hover:shadow-lg border border-gray-200">
+                  <div className="flex flex-col md:flex-row md:justify-between mb-4">
+                    <div>
+                      <h3 className="text-2xl font-bold text-slate-900 mb-1">
+                        {exp.role}
+                      </h3>
+                      <div className="flex items-center gap-2 text-blue-600 font-semibold mb-1">
+                        <Briefcase size={18} />
+                        <span>{exp.company}</span>
+                      </div>
+                      <p className="text-slate-600 text-sm">{exp.location}</p>
+                    </div>
+
+                    <div className="flex items-center gap-2 text-slate-600 mt-2 md:mt-0 text-sm">
+                      <Calendar size={18} />
+                      <span className="font-medium">{exp.period}</span>
+                    </div>
+                  </div>
+
+                  <ul className="space-y-2 text-slate-700 list-disc list-inside text-sm">
+                    {exp.achievements.map((achievement, i) => (
+                      <li key={i}>{achievement}</li>
+                    ))}
+                  </ul>
+                </div>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
